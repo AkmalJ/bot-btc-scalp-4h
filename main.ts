@@ -11,17 +11,19 @@
 //            the closes (20 bars) sits above the slow EMA (120 bars). A dip
 //            inside an uptrend is a discount; a dip inside a downtrend is a
 //            falling knife, and the bot wants no part of it.
-//   Size   - 30% of the cash on hand. Big enough that every buy clears the
-//            race's $100 minimum with room to spare, small enough that the
-//            order's own price impact stays in single-digit basis points.
+//   Size   - 50% of the cash on hand. Big enough that every buy clears the
+//            race's $100 minimum with room to spare, and sized for the
+//            largest payoff the setup offers rather than the safest one.
 //   Exit   - measured from the signal close that decided the entry, never
 //            from the fill (the fill lands a bar later, at a price the bot
-//            did not choose): +0.60% is the scalp target, -0.80% admits
+//            did not choose): +0.90% is the scalp target, -1.20% admits
 //            the dip was the start of a leg down, and 90 bars is the time
 //            stop that frees the capital for the next setup either way.
-//            The target sits closer than the stop because the setup's edge
-//            is the bounce, not the trend: most dips in an uptrend recover
-//            a little, few recover a lot before the next dip arrives.
+//            Both levels sit wider than a cautious scalp's because the
+//            setup's edge is the bounce: a dip in an uptrend that is given
+//            room to recover pays more than one cut at the first wiggle,
+//            and the wider stop keeps ordinary noise from ending the trade
+//            before the bounce arrives.
 //   Brake  - if equity ever falls 10% under its peak, the bot flattens and
 //            stops for the rest of the window, keeping the race's 25%
 //            drawdown guardrail far out of reach.
@@ -41,10 +43,10 @@ const DIP_LOOKBACK = 10; // bars over which the dip is measured
 const DIP_MIN = 0.002; // buy a close at least 0.20% under the close 10 bars ago
 const EMA_FAST_LEN = 20; // regime: fast EMA must be above the slow EMA
 const EMA_SLOW_LEN = 120;
-const SIZE_FRACTION_NUM = 30n; // spend 30% of cash per entry
+const SIZE_FRACTION_NUM = 50n; // spend 50% of cash per entry
 const SIZE_FRACTION_DEN = 100n;
-const TARGET = 0.006; // scalp target: +0.60% over the signal close
-const STOP = 0.008; // disaster stop: -0.80% under the signal close
+const TARGET = 0.009; // scalp target: +0.90% over the signal close
+const STOP = 0.012; // disaster stop: -1.20% under the signal close
 const MAX_HOLD_BARS = 90; // time stop, in batches since the fill was observed
 const EQUITY_BRAKE = 0.1; // flatten and halt at -10% from peak equity
 const BUY_SLIPPAGE_BPS = 200;
